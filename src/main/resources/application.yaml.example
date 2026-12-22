@@ -1,0 +1,22 @@
+# 复制本文件为 application.yaml，并填入你本地的数据库用户名和密码。
+# application.yaml 已被 .gitignore 忽略，不要提交真实凭据。
+spring:
+  application:
+    name: zhaoying
+  datasource:
+    # 1. 数据库连接 URL
+    url: jdbc:mysql://localhost:3306/message_helper?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    # 2. 数据库用户名
+    username: your_mysql_username
+    # 3. 数据库密码
+    password: your_mysql_password
+    # 4. MySQL 8 的驱动类名 (固定写法)
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# 加上 MyBatis-Plus 的常用配置（强烈建议）
+mybatis-plus:
+  configuration:
+    # 在控制台打印 SQL 语句，方便你调试看有没有连上
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启下划线转驼峰命名 (默认就是 true，写上更保险)
+    map-underscore-to-camel-case: true
